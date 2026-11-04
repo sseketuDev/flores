@@ -518,7 +518,7 @@
           <div class="client-gallery">
             ${fotosClientes.map((foto) => `
               <figure class="client-photo">
-                <img src="FOTOSCLIENTES/${encodeURIComponent(foto)}" alt="Foto compartida por un cliente de Florería Valentina" loading="lazy" width="600" height="750">
+                <img src="clientes/${encodeURIComponent(foto)}" alt="Foto compartida por un cliente de Florería Valentina" loading="lazy" width="600" height="750">
                 <figcaption>Gracias por elegirnos</figcaption>
               </figure>`).join('')}
           </div>

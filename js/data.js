@@ -5,7 +5,7 @@
    precios, fotos, categorías, ocasiones o datos de contacto.
 
    · Precios: número entero en pesos, SIN puntos (25000 = $25.000).
-   · Fotos: ruta a la imagen dentro de /img/productos. La primera foto
+   · Fotos: ruta relativa a la imagen dentro de img/productos. La primera foto
      es la principal; las siguientes aparecen en la galería del detalle.
    · ocasiones: categorías principales en las que aparece el producto, con
      los ids de la lista OCASIONES (puede tener varias): 'amor' |
@@ -22,7 +22,7 @@
 
    ACTUALIZAR UN PRODUCTO (foto, descripción o precio)
    ---------------------------------------------------------------------
-   1. Foto: guarda la imagen editada en /img/productos con el MISMO nombre
+   1. Foto: guarda la imagen editada en img/productos con el MISMO nombre
       de archivo para reemplazarla sin tocar este archivo, o con un nombre
       nuevo y cámbialo en "fotos". Formato ideal: vertical 4:5 (por
       ejemplo 900 × 1125 px), JPG.
