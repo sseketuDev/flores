@@ -433,23 +433,58 @@
       'WhatsApp Image 2026-11-03 at 14.10.31.jpeg',
       'WhatsApp Image 2026-11-03 at 14.10.32.jpeg',
     ];
+    const fotosLicenciatura = [
+      ['01-ramo-rosas-rojas-peluche.jpg', 'Ramo de rosas rojas con peluche graduado'],
+      ['02-ramo-girasol-peluche.jpg', 'Ramo con girasol, rosa y peluche graduado'],
+      ['03-ramo-girasoles-rosas-corona.jpg', 'Ramo de girasoles y rosas con corona'],
+      ['04-ramo-girasol-graduada.jpg', 'Ramo con girasol, claveles y figura de graduada'],
+      ['05-ramo-liliums-globo.jpg', 'Ramo de liliums blancos con globo de graduación'],
+      ['06-caja-corazon-girasoles-peluche.jpg', 'Caja corazón con girasoles, rosas y peluche'],
+      ['07-caja-corazon-rosas-corona.jpg', 'Caja corazón con rosas y globo de graduación'],
+      ['08-corazon-peluche-ferrero.jpg', 'Corazón con rosas, peluche, Ferrero y globo'],
+      ['09-caja-sombrerera-flores-blancas.jpg', 'Caja sombrerera con flores blancas y globo'],
+      ['10-bolso-girasoles-peluche.jpg', 'Bolso de girasoles y rosas amarillas con peluche'],
+      ['11-bolso-rosas-graduado.jpg', 'Bolso de rosas con figura de graduado y globo'],
+    ];
+    const waReserva = waLink('Hola, quiero reservar flores para una licenciatura 🎓🌸');
     return `
       <section class="hero">
         <div class="container hero-inner">
           <div class="hero-text">
             <img class="hero-logo" src="${NEGOCIO.logo}" alt="${esc(NEGOCIO.nombre)}" width="614" height="804" fetchpriority="high">
-            <span class="eyebrow">Florería en Los Andes</span>
-            <h1>Flores que dicen <em>lo que sientes</em></h1>
-            <p>Ramos, cajas y arreglos hechos a mano. Elige tu regalo en pocos clics, envíanos tu pedido y finalizamos la compra contigo por WhatsApp.</p>
-            <a href="#/tienda" class="btn btn--lg">Ver arreglos</a>
+            <span class="eyebrow">🎓 Temporada de licenciaturas</span>
+            <h1>Reserva tus flores para la licenciatura <em>de tu ser querido</em></h1>
+            <p>Ramos, cajas y arreglos con peluche graduado, globo y detalles especiales, hechos a mano. Reserva con anticipación y asegura el regalo para su gran día.</p>
+            <div class="hero-actions">
+              <a href="${waReserva}" class="btn btn--lg" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+              <a href="#licenciaturas" class="btn btn--lg btn--outline" data-scroll="licenciaturas">Ver modelos</a>
+            </div>
             <div class="hero-meta">
               <span>${icon('truck')} Despachos en el Valle del Aconcagua y alrededores</span>
               <span>${icon('store')} Retiro en tienda</span>
             </div>
           </div>
           <div class="hero-img">
-            <img src="img/productos/hero.jpg" alt="Ramo Jardín Encantado de Florería Valentina" width="960" height="1200" fetchpriority="high">
+            <img src="img/licenciaturas/01-ramo-rosas-rojas-peluche.jpg" alt="Ramo de rosas rojas con peluche graduado de Florería Valentina" width="960" height="1280" fetchpriority="high">
           </div>
+        </div>
+      </section>
+
+      <section class="section" id="licenciaturas" aria-labelledby="grad-title">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Licenciaturas</span>
+            <h2 class="section-title" id="grad-title">Arreglos para graduados</h2>
+            <p class="section-sub">Elige tu favorito y escríbenos para reservarlo. Cupos limitados por fecha.</p>
+          </div>
+          <div class="client-gallery">
+            ${fotosLicenciatura.map(([foto, alt]) => `
+              <figure class="client-photo">
+                <img src="img/licenciaturas/${foto}" alt="${esc(alt)}" loading="lazy" width="960" height="1280">
+                <figcaption>${esc(alt)}</figcaption>
+              </figure>`).join('')}
+          </div>
+          <div style="text-align:center;margin-top:32px"><a class="btn btn--lg" href="${waReserva}" target="_blank" rel="noopener">Reservar mi arreglo</a></div>
         </div>
       </section>
 
@@ -1472,6 +1507,12 @@
   });
   document.addEventListener('click', (e) => {
     if (nav.classList.contains('open') && !e.target.closest('#mainNav, #menuToggle')) closeMenu();
+    // Enlaces internos de la misma página (sin cambiar la ruta del hash)
+    const jump = e.target.closest('[data-scroll]');
+    if (jump) {
+      const target = document.getElementById(jump.dataset.scroll);
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    }
   });
 
   // Sincroniza el carrito entre pestañas
